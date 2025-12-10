@@ -15,8 +15,14 @@ import javafx.stage.Stage;
 public class MatrizInteractivaFX extends Application {
 
     // TODO: Tener una clase con constantes igual seria mejor?
-    private static final int TAMANO_CELDA = 60;
+    private static final int TAMANO_CELDA = 50;
+    private static final int WIDTH = 200;
+    private static final int HEIGHT = 200;
     private GridPane gridPane;
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 
     @Override
     public void start(Stage primaryStage) {
@@ -24,11 +30,11 @@ public class MatrizInteractivaFX extends Application {
         gridPane.setAlignment(Pos.CENTER);
 
         gridPane.setStyle("-fx-background-color: white;");
-        gridPane.setHgap(2);
-        gridPane.setVgap(2);
+//        gridPane.setHgap(2);
+//        gridPane.setVgap(2);
 
         StackPane root = new StackPane(gridPane);
-        root.setStyle("-fx-background-color: black; -fx-padding: 20;");
+//        root.setStyle("-fx-background-color: black; -fx-padding: 20;");
 
         // TODO: aqui podeis crear el objeto que querais que emplee matrices
         int[][] matrizEjemplo = {
@@ -40,7 +46,7 @@ public class MatrizInteractivaFX extends Application {
         // TODO: este metodo hace todo
         pintarMatriz(matrizEjemplo);
         // TODO: podeis redimensionar en funcion de vuestra matriz
-        Scene scene = new Scene(root, 500, 500);
+        Scene scene = new Scene(root, WIDTH, HEIGHT);
         primaryStage.setTitle("Matriz Interactiva JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -98,9 +104,5 @@ public class MatrizInteractivaFX extends Application {
             case 3: return Color.LIMEGREEN;
             default: return Color.rgb(40, 40, 40);
         }
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }
