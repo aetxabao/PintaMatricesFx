@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -19,6 +20,8 @@ public class MatrizInteractivaFX extends Application {
     private static final int WIDTH = 200;
     private static final int HEIGHT = 200;
     private GridPane gridPane;
+
+    private Tablero tablero;
 
     public static void main(String[] args) {
         launch(args);
@@ -37,16 +40,22 @@ public class MatrizInteractivaFX extends Application {
 //        root.setStyle("-fx-background-color: black; -fx-padding: 20;");
 
         // TODO: aqui podeis crear el objeto que querais que emplee matrices
-        int[][] matrizEjemplo = {
-                {1, 2, 3, 0},
-                {3, 1, 0, 2},
-                {0, 3, 2, 1},
-                {2, 1, 1, 3}
-        };
+
+        tablero = new Tablero(4, 4, 4);
+        int[][] matrizEjemplo = tablero.getMatriz();
+
         // TODO: este metodo hace todo
         pintarMatriz(matrizEjemplo);
         // TODO: podeis redimensionar en funcion de vuestra matriz
         Scene scene = new Scene(root, WIDTH, HEIGHT);
+
+        scene.setOnKeyReleased(event -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                tablero = new Tablero(4, 4, 4);
+                pintarMatriz(tablero.getMatriz());
+            }
+        });
+
         primaryStage.setTitle("Matriz Interactiva JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -86,8 +95,21 @@ public class MatrizInteractivaFX extends Application {
                 celda.setOnMouseClicked(event -> {
                     // TODO: Hacer lo que se quiera cuando se haga clic sobre una celda
                     System.out.println("Has hecho clic en -> Fila: " + filaActual + ", Columna: " + colActual + " | Valor: " + valor);
-                    matriz[filaActual][colActual] = (matriz[filaActual][colActual] + 1) % 4;
+//                    matriz[filaActual][colActual] = (matriz[filaActual][colActual] + 1) % 4;
                     // TODO: recordar volver a llamar a pintar matriz para ver los cambios
+//                    pintarMatriz(matriz);
+
+                    if (tablero.hayBombaEn(filaActual,colActual)){
+                        tablero.descubreBombas();
+                        System.out.println("BOOM! Has descubierto una bomba en (" + filaActual + ", " + colActual + ")");
+                    }else{
+                        tablero.calculaBombasVecinas(filaActual,colActual);
+                        System.out.println("Has descubierto una celda segura en (" + filaActual + ", " + colActual + ")");
+                        if (tablero.estanDescubiertasTodasLasNoBombas()){
+                            System.out.println("Enhorabuena, has ganado. FIN.");
+                        }
+                    }
+
                     pintarMatriz(matriz);
                 });
 
